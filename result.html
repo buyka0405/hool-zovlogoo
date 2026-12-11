@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хоолны зөвлөмжийн мэдээлэл</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2>🥗 Smart Food</h2>
+        <nav>
+            <a href="hool-zovlogoo.html">Нүүр</a>
+            <a href="hool-zovlogoo.html#form">Мэдээлэл засах</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <section class="dashboard-heading">
+            <div>
+                <p class="eyebrow">Таны хувийн дүн</p>
+                <h1>Таны хэрэгцээ</h1>
+            </div>
+            <div class="dashboard-actions">
+                <a class="outline-btn" href="week.html">7 хоногийн хоолны дараалал</a>
+                <a class="outline-btn" href="hool-zovlogoo.html#form">← Мэдээлэл засах</a>
+            </div>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="metric-card bmi-card">
+                <h2>Биеийн жингийн индекс</h2>
+                <div class="bmi-layout">
+                    <div class="bmi-ring" id="bmiRing">
+                        <div><strong id="bmiValue">—</strong><span>BMI</span></div>
+                    </div>
+                    <div>
+                        <p class="status-label">Таны төлөв</p>
+                        <strong class="status-value" id="bmiStatus">—</strong>
+                        <p class="metric-note">BMI нь ерөнхий үзүүлэлт бөгөөд эмнэлгийн онош биш.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="metric-card profile-card">
+                <h2>Таны мэдээлэл</h2>
+                <div class="profile-list">
+                    <div><span>Нас</span><strong id="ageValue">—</strong></div>
+                    <div><span>Жин</span><strong id="weightValue">— кг</strong></div>
+                    <div><span>Өндөр</span><strong id="heightValue">— см</strong></div>
+                    <div><span>Хүйс</span><strong id="genderValue">—</strong></div>
+                    <div><span>Хоолны сонголт</span><strong id="dietValue">—</strong></div>
+                    <div><span>Зорилго</span><strong id="goalValue">—</strong></div>
+                </div>
+            </article>
+
+            <article class="metric-card nutrition-card">
+                <h2>Өдрийн хоолны пропорц</h2>
+                <div class="plate-chart">
+                    <div class="plate-ring">
+                        <div class="plate-center">100%</div>
+                    </div>
+                    <div class="legend">
+                        <div><i class="green"></i><span>Ногоо, жимс</span><strong>50%</strong></div>
+                        <div><i class="dark-green"></i><span>Уураг</span><strong>25%</strong></div>
+                        <div><i class="light-green"></i><span>Үр тариа</span><strong>25%</strong></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="metric-card recommendation-card">
+                <h2>Хоолны санал</h2>
+                <p id="goalRecommendation" class="goal-recommendation"></p>
+                <h3 class="chart-title">Нэг тавагны тэнцвэр</h3>
+                <div class="recommendation-chart" role="img" aria-label="Хоолны тавагны харьцаа: ногоо 50 хувь, уураг 25 хувь, үр тариа 25 хувь">
+                    <div class="chart-column">
+                        <strong>50%</strong>
+                        <div class="chart-track"><i style="height: 100%"></i></div>
+                        <span>Ногоо, жимс</span>
+                    </div>
+                    <div class="chart-column">
+                        <strong>25%</strong>
+                        <div class="chart-track"><i style="height: 50%"></i></div>
+                        <span>Уураг</span>
+                    </div>
+                    <div class="chart-column">
+                        <strong>25%</strong>
+                        <div class="chart-track"><i style="height: 50%"></i></div>
+                        <span>Үр тариа</span>
+                    </div>
+                </div>
+                <div class="meal-suggestion">
+                    <img
+                        id="mealImage"
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+                        alt="Ногоотой хоолны санал"
+                    >
+                    <div class="meal-copy">
+                        <span id="mealCategory" class="meal-category">Танд санал болгох хоол</span>
+                        <h3 id="mealName">Ногоотой тэнцвэртэй таваг</h3>
+                        <p id="mealDescription"></p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Smart Food Recommendation System</p>
+    </footer>
+
+    <script>
+        const profileText = sessionStorage.getItem("smartFoodProfile");
+
+        if (!profileText) {
+            window.location.href = "hool-zovlogoo.html#form";
+        } else {
+            const profile = JSON.parse(profileText);
+            document.getElementById("bmiValue").textContent = profile.bmi;
+            document.getElementById("bmiStatus").textContent = profile.bmiStatus;
+            document.getElementById("ageValue").textContent = profile.age + " наст";
+            document.getElementById("weightValue").textContent = profile.weight + " кг";
+            document.getElementById("heightValue").textContent = profile.height + " см";
+
+            const genderLabels = { female: "Эмэгтэй", male: "Эрэгтэй" };
+            document.getElementById("genderValue").textContent = genderLabels[profile.gender] || "—";
+
+            const dietLabels = {
+                "meat-grain": "Махтай, гурилтай",
+                "meat-no-grain": "Махтай, гурилгүй",
+                "no-meat-grain": "Махгүй, гурилтай",
+                "no-meat-no-grain": "Махгүй, гурилгүй"
+            };
+            document.getElementById("dietValue").textContent = dietLabels[profile.diet] || "Махтай, гурилтай";
+
+            const goalLabels = { lose: "Жин хасах", gain: "Жин нэмэх", muscle: "Булчин нэмэх", maintain: "Жингээ барих" };
+            document.getElementById("goalValue").textContent = goalLabels[profile.goal] || "Жингээ барих";
+
+            const bmi = Number(profile.bmi);
+            const bmiPercent = Math.max(8, Math.min(100, ((bmi - 12) / 28) * 100));
+            document.getElementById("bmiRing").style.setProperty("--bmi-percent", bmiPercent + "%");
+
+            const goalText = profile.goal === "lose"
+                ? "Өдөр тутмын илчлэгээ аажмаар багасгаж, идэвхитэй хөдөлгөөн хийгээрэй."
+                : profile.goal === "gain"
+                    ? "Эрүүл өөх тос, тэжээллэг угтахын зэрэгцээ идэвхитэй жингийн дасгал хийгээрэй."
+                    : profile.goal === "muscle"
+                        ? "Булчин өсөхөд шаардагдах уураг, эрчим хүчээ хангалуун авч, тогтмол хүчний дасгал хийгээрэй."
+                        : "Одоогийн жингээ хадгалахын тулд хоолны цаг, порцоо тогтвортой байлгаарай.";
+
+            const mealSuggestions = {
+                "meat-grain": {
+                    name: "Үхрийн махтай гурилтай шөл",
+                    description: "Үхрийн мах, гурил, лууван болон навчит ногоог тохируулан хийсэн Монгол хэв маягийн хоол.",
+                    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85",
+                    alt: "Үхрийн махтай гурилтай шөл"
+                },
+                "meat-no-grain": {
+                    name: "Мах, ногооны таваг",
+                    description: "Үхрийн махыг жигнэсэн болон шинэ ногоотой хослуулж, гурилгүйгээр бэлтгэнэ.",
+                    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+                    alt: "Мах, ногоотой тэнцвэртэй таваг"
+                },
+                "no-meat-grain": {
+                    name: "Ногоотой гурилтай шөл",
+                    description: "Гурил, буурцаг эсвэл өндөг, лууван болон бусад ногоогоор хийсэн махгүй хоол.",
+                    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85",
+                    alt: "Ногоотой гурилтай шөл"
+                },
+                "no-meat-no-grain": {
+                    name: "Буурцаг, ногооны таваг",
+                    description: "Буурцаг, өндөг эсвэл дүпү болон төрөл бүрийн ногоог хослуулсан гурилгүй хоол.",
+                    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
+                    alt: "Буурцаг, ногооны таваг"
+                }
+            };
+            const meal = mealSuggestions[profile.diet] || mealSuggestions["meat-grain"];
+            document.getElementById("goalRecommendation").textContent = goalText;
+            document.getElementById("mealName").textContent = meal.name;
+            document.getElementById("mealDescription").textContent = meal.description;
+            document.getElementById("mealImage").src = meal.image;
+            document.getElementById("mealImage").alt = meal.alt;
+            document.getElementById("mealCategory").textContent = dietLabels[profile.diet] || "Танд санал болгох хоол";
+        }
+    </script>
+</body>
+</html>

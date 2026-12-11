@@ -13,49 +13,110 @@
         <nav>
             <a href="#home">Нүүр</a>
             <a href="#form">Зөвлөгөө авах</a>
-            <a href="#result">Хоолны санал</a>
+            <a href="result.html">Хоолны санал</a>
         </nav>
     </header>
 
     <section id="home" class="hero">
-        <h1>Эрүүл хооллолт – Эрүүл амьдрал</h1>
-        <p>Танд тохирсон хоолны зөвлөгөөг аваарай.</p>
-        <a href="#form" class="btn">Эхлэх</a>
+        <div class="hero-content">
+            <p class="eyebrow">Монгол уламжлал · Орчин үеийн тэнцвэр</p>
+            <h1>Эрүүл хооллолт — Эрүүл амьдрал</h1>
+            <p>Монголын хүснэгтийг эрүүлжүүлж, танд тохирсон хоолны зөвлөгөөг аваарай.</p>
+            <a href="#form" class="btn">Мэдээлэл оруулах</a>
+        </div>
+        <div class="hero-photo" role="img" aria-label="Эрүүл хөргөнөж бэлтгэсэн хоолны ширээ">
+            <div class="mongol-badge">Тэнцвэртэй хооллолт</div>
+        </div>
+    </section>
+
+    <section class="food-gallery" aria-label="Уламжлалт болон эрүүл хоолны зураг">
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Ногоотой эрүүл хоол">
+            <div><span>Ногоо</span><strong>Өвөрмөц ногооны тэжээллэглэг</strong></div>
+        </article>
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="Шигшсэн махтай хоол">
+            <div><span>Махны уураг</span><strong>Тэнцвэртэй порцын зөвлөмж</strong></div>
+        </article>
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=85" alt="Хүнсний олон төрлийн ширээ">
+            <div><span>Өдөр тутам</span><strong>Олон өнгө, олон тэжээл</strong></div>
+        </article>
     </section>
 
     <section id="form" class="container">
         <h2>Хувийн мэдээлэл</h2>
 
-        <label>Нас</label>
-        <input type="number" id="age" placeholder="Насаа оруулна уу">
+        <form id="recommendationForm">
 
-        <label>Жин (кг)</label>
-        <input type="number" id="weight" placeholder="Жингээ оруулна уу">
+        <div class="range-field">
+            <div class="range-heading">
+                <label for="age">Нас</label>
+                <output id="ageValue" for="age">25</output>
+            </div>
+            <div class="range-control">
+                <span class="range-bubble" id="ageBubble">25</span>
+                <input type="range" id="age" min="10" max="100" step="1" value="25">
+            </div>
+            <div class="range-limits"><span>10</span><span>100</span></div>
+        </div>
 
-        <label>Өндөр (см)</label>
-        <input type="number" id="height" placeholder="Өндрөө оруулна уу">
+        <div class="range-field">
+            <div class="range-heading">
+                <label for="weight">Жин (кг)</label>
+                <output id="weightValue" for="weight">70 кг</output>
+            </div>
+            <div class="range-control">
+                <span class="range-bubble" id="weightBubble">70 кг</span>
+                <input type="range" id="weight" min="30" max="200" step="1" value="70">
+            </div>
+            <div class="range-limits"><span>30 кг</span><span>200 кг</span></div>
+        </div>
+
+        <div class="range-field">
+            <div class="range-heading">
+                <label for="height">Өндөр (см)</label>
+                <output id="heightValue" for="height">170 см</output>
+            </div>
+            <div class="range-control">
+                <span class="range-bubble" id="heightBubble">170 см</span>
+                <input type="range" id="height" min="120" max="220" step="1" value="170">
+            </div>
+            <div class="range-limits"><span>120 см</span><span>220 см</span></div>
+        </div>
+
+        <fieldset class="gender-field">
+            <legend>Хүйс</legend>
+            <div class="gender-options">
+                <label>
+                    <input type="radio" name="gender" value="female" checked>
+                    <span>Эмэгтэй</span>
+                </label>
+                <label>
+                    <input type="radio" name="gender" value="male">
+                    <span>Эрэгтэй</span>
+                </label>
+            </div>
+        </fieldset>
 
         <label>Таны зорилго</label>
         <select id="goal">
             <option value="lose">Жин хасах</option>
             <option value="gain">Жин нэмэх</option>
+            <option value="muscle">Булчин нэмэх</option>
             <option value="maintain">Жингээ барих</option>
         </select>
 
-        <label>Хоолны төрөл</label>
-        <select id="food">
-            <option value="meat">Махтай хоол</option>
-            <option value="vegetarian">Цагаан хоол</option>
+        <label for="diet">Хоолны сонголт</label>
+        <select id="diet">
+            <option value="meat-grain">Махтай, гурилтай</option>
+            <option value="meat-no-grain">Махтай, гурилгүй</option>
+            <option value="no-meat-grain">Махгүй, гурилтай</option>
+            <option value="no-meat-no-grain">Махгүй, гурилгүй</option>
         </select>
 
-        <button onclick="recommend()">Зөвлөгөө авах</button>
-    </section>
-
-    <section id="result" class="container">
-        <h2>Таны хоолны зөвлөмж</h2>
-        <div id="output">
-            Мэдээллээ оруулсны дараа зөвлөмж гарна.
-        </div>
+            <button type="submit">Зөвлөгөө авах</button>
+        </form>
     </section>
 
     <footer>
